@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>易筋经学习</title>
+<meta name="claude:search" content="中文易筋经学习网页。可查看十二势的动作步骤、呼吸配合与常见错误，并用跟练计时器按呼吸节奏依次练习。青瓷色调，适合初学者。Yijinjing, muscle-tendon changing qigong.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e6efe9;--card:#f7faf8;--ink:#16302b;--mute:#4d6a62;--line:#b5ccc2;--jade:#1f6f5c;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10201d;--card:#182d28;--ink:#e3efe9;--mute:#9dbbb0;--line:#35544b;--jade:#7cc7ae;--on:#0d201b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10201d;--card:#182d28;--ink:#e3efe9;--mute:#9dbbb0;--line:#35544b;--jade:#7cc7ae;--on:#0d201b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC",sans-serif}
+main{max-width:640px;margin:auto;padding:32px 18px}
+h1,h2,summary,#name{font-family:"Noto Serif SC",serif}
+h1{font-size:3.2rem;font-weight:900;margin:0;letter-spacing:.1em}
+h2{margin:40px 0 10px;font-size:1.4rem}
+p{margin:6px 0}.m{color:var(--mute)}
+#player{background:var(--card);border-radius:20px;padding:22px;text-align:center;margin-top:22px}
+#ring{width:150px;height:150px;margin:16px auto;border-radius:50%;border:3px solid var(--jade);display:grid;place-items:center;font-size:1.8rem;transform:scale(.8);transition:transform 4s ease-in-out}
+#ring.in{transform:scale(1)}
+#name{font-size:1.3rem}
+button{font:inherit;border:1px solid var(--jade);background:none;color:var(--jade);border-radius:99px;padding:6px 20px;margin:4px;cursor:pointer}
+#go{background:var(--jade);color:var(--on)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-size:1.15rem}
+ul{padding-left:1.2em}
+@media(prefers-reduced-motion:reduce){#ring{transition:none}}
+</style>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<main>
+<h1>易筋经</h1>
+<p class="m">传统导引功法，以伸筋拔骨为特点。这里按健身气功的十二势编排，适合慢慢学。</p>
+
+<section id="player" aria-label="跟练计时器">
+<div id="name">预备势</div>
+<div id="ring">准备</div>
+<p class="m" id="info">每势 6 次呼吸（吸 4 秒，呼 4 秒）</p>
+<button id="go">开始跟练</button><button id="skip">下一势</button><button id="reset">重来</button>
+</section>
+
+<h2>十二势要领</h2>
+<p class="m">点开查看做法。分左右的动作两侧都要做。</p>
+<div id="list"></div>
+
+<h2>练习前后</h2>
+<ul>
+<li>预备：两脚与肩同宽，膝微屈，肩放松，下巴微收，自然呼吸片刻。</li>
+<li>收势：两手叠放于小腹，静立一会儿，再慢慢走动。</li>
+<li>动作幅度量力而行，不憋气；初学时先顺畅呼吸，再配合动作。</li>
+<li>出现疼痛、头晕、胸闷应立即停止。有心脑血管病、严重颈腰膝问题、术后或怀孕者，请先咨询医生。</li>
+<li>易筋经是锻炼方法，不能代替诊疗；下蹲、俯身类动作量力而行。</li>
+</ul>
+</main>
+<script>
+const S=[["韦驮献杵第一势", "开步站立，两臂前平举后屈肘，两掌合于胸前，指尖斜向上，静立片刻。", "自然呼吸，逐渐放缓", "耸肩抬肘、心神散乱"], ["韦驮献杵第二势", "两掌平伸前展，再向两侧分开成侧平举，立掌外撑。", "外展吸气，放松呼气", "两臂高低不平"], ["韦驮献杵第三势", "两掌经胸前上托过头，掌心向上，同时提踵，目视前下方。", "上托吸气，停住时自然呼吸", "仰头过度、屏气；站不稳可不提踵"], ["摘星换斗势", "转身屈膝，一手经体侧上举至头斜上方，另一手背贴腰后，目视上掌；左右交换。", "自然呼吸", "扭转过猛、只动手不转腰"], ["倒拽九牛尾势", "成弓步，两手握拳一前一后，以腰带动两臂拧拽再放松；左右交换。", "拽时吸气，放松呼气", "只用手臂蛮力"], ["出爪亮翅势", "两掌从胸前缓缓向前推出，指尖向上、分指瞪目，再柔和收回。", "推掌呼气，收回吸气", "耸肩、全程僵硬用力"], ["九鬼拔马刀势", "一手绕至脑后扶对侧耳，另一手背贴脊柱，展臂扩胸后再含胸；左右交换。", "展开吸气，合拢呼气", "强扭颈部；颈肩不适者减小幅度"], ["三盘落地势", "开步下蹲，两掌下按；起身时掌心向上托起。蹲的深度逐次增加。", "下蹲呼气，起身吸气", "膝盖内扣、超出能力深蹲"], ["青龙探爪势", "一手握固于腰间，另一手成爪向对侧探出，俯身下划后起身；左右交换。", "探爪呼气，还原吸气", "弯腰过猛、屈膝代偿"], ["卧虎扑食势", "成大弓步，两手成虎爪前扑，俯身撑地，抬头塌腰；左右交换。", "前扑呼气，起身吸气", "勉强撑地；可只做站姿前扑"], ["打躬势", "两手抱于脑后，掌心掩耳，手指轻叩后脑，再由头到腰逐节前屈、逐节起身。", "前屈呼气，起身吸气", "猛弯腰；血压高者只微微前倾"], ["掉尾势", "两手交叉下按并俯身，抬头，臀部与头向同侧缓缓摆动；左右交换。", "自然呼吸", "甩动过快、强行触地"]];
+const $=id=>document.getElementById(id);
+$('list').innerHTML=S.map((s,i)=>`<details><summary>第${['一','二','三','四','五','六','七','八','九','十','十一','十二'][i]}势　${s[0]}</summary><p>${s[1]}</p><p><b>呼吸：</b>${s[2]}</p><p class="m"><b>避免：</b>${s[3]}</p></details>`).join('');
+let i=0,t=0,timer=null;
+function show(){$('name').textContent=S[i][0];$('info').textContent=S[i][2]}
+function stop(label){clearInterval(timer);timer=null;$('go').textContent=label;$('ring').classList.remove('in')}
+function beat(){const p=t%8;$('ring').classList.toggle('in',p<4);$('ring').textContent=(p<4?'吸 ':'呼 ')+(4-p%4);$('info').textContent=S[i][2]+`　第 ${Math.floor(t/8)+1}/6 次`}
+function next(){t=0;if(i<11){i++;show();if(timer)beat()}else{stop('再练一遍');i=0;$('name').textContent='收势';$('ring').textContent='完成';$('info').textContent='两手叠放小腹，静立片刻'}}
+$('go').onclick=()=>{if(timer){stop('继续');return}show();beat();$('go').textContent='暂停';timer=setInterval(()=>{if(++t>=48)next();else beat()},1000)};
+$('skip').onclick=next;
+$('reset').onclick=()=>{stop('开始跟练');i=t=0;$('name').textContent='预备势';$('ring').textContent='准备';$('info').textContent='每势 6 次呼吸（吸 4 秒，呼 4 秒）'};
+</script>
+</body>
+</html>
